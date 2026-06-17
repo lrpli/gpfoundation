@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Programs | George Pendergrass Foundation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --color-primary: #1B4E6B;
+      --color-primary-dark: #123549;
+      --color-secondary: #C8902A;
+      --color-secondary-light: #E8B84B;
+      --color-accent: #4A8FA8;
+      --color-bg: #FAFAF7;
+      --color-bg-alt: #F0EBE3;
+      --color-bg-dark: #EDE7DC;
+      --color-text: #2C2C2C;
+      --color-text-light: #6B6B6B;
+      --color-top-bar: #123549;
+      --color-top-bar-text: #D4E8F1;
+      --color-white: #FFFFFF;
+      --font-heading: 'Playfair Display', Georgia, serif;
+      --font-body: 'Source Sans 3', system-ui, sans-serif;
+      --radius: 8px;
+      --radius-lg: 16px;
+      --shadow: 0 4px 20px rgba(27,78,107,0.10);
+      --shadow-hover: 0 8px 32px rgba(27,78,107,0.18);
+      --transition: 0.3s ease;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-body); background: var(--color-bg); color: var(--color-text); line-height: 1.7; font-size: 16px; }
+
+    /* TOP BAR */
+    .top-bar { background: var(--color-top-bar); color: var(--color-top-bar-text); font-size: 0.82rem; font-weight: 600; letter-spacing: 0.03em; padding: 0.45rem 0; }
+    .top-bar-inner { max-width: 1200px; margin: 0 auto; padding: 0 2rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .top-bar a { color: var(--color-top-bar-text); text-decoration: none; display: flex; align-items: center; gap: 0.4rem; transition: color var(--transition); }
+    .top-bar a:hover { color: var(--color-secondary-light); }
+    .tb-divider { width: 1px; height: 16px; background: rgba(255,255,255,0.25); }
+    .top-bar-right { display: flex; align-items: center; gap: 1rem; }
+    header { background: var(--color-white); position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 12px rgba(27,78,107,0.10); }
+    nav { max-width: 1200px; margin: 0 auto; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .nav-brand { display: flex; align-items: center; gap: 0.85rem; text-decoration: none; }
+    .nav-logo { width: 48px; height: 48px; background: var(--color-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .nav-logo svg { width: 28px; height: 28px; }
+    .nav-brand-name { font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; color: var(--color-primary); line-height: 1.2; }
+    .nav-links { display: flex; align-items: center; gap: 0.25rem; list-style: none; }
+    .nav-links a { font-size: 0.88rem; font-weight: 600; color: var(--color-text); text-decoration: none; padding: 0.4rem 0.9rem; border-radius: var(--radius); transition: background var(--transition), color var(--transition); }
+    .nav-links a:hover, .nav-links a.active { background: var(--color-bg-alt); color: var(--color-primary); }
+    .nav-links a.active { font-weight: 700; }
+    .nav-cta { background: var(--color-secondary) !important; color: var(--color-white) !important; padding: 0.45rem 1.1rem !important; }
+    .nav-cta:hover { background: var(--color-secondary-light) !important; }
+    .hamburger { display: none; background: none; border: none; cursor: pointer; padding: 0.5rem; flex-direction: column; gap: 5px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--color-primary); border-radius: 2px; }
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+      .nav-links { display: none; position: absolute; top: 72px; left: 0; right: 0; background: var(--color-white); flex-direction: column; padding: 1rem; box-shadow: 0 8px 24px rgba(0,0,0,0.1); gap: 0.2rem; }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 0.75rem 1rem; width: 100%; }
+      .top-bar-inner { justify-content: center; gap: 0.75rem; }
+    }
+
+    /* PAGE HERO */
+    .page-hero { background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%); padding: 5rem 0 4rem; position: relative; overflow: hidden; }
+    .page-hero::after { content: ''; position: absolute; right: -100px; bottom: -100px; width: 400px; height: 400px; background: rgba(200,144,42,0.1); border-radius: 50%; }
+    .page-hero-inner { max-width: 1200px; margin: 0 auto; padding: 0 2rem; position: relative; z-index: 1; }
+    .page-hero-label { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-secondary-light); margin-bottom: 0.75rem; }
+    .page-hero h1 { font-family: var(--font-heading); font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 700; color: white; line-height: 1.2; margin-bottom: 1rem; }
+    .page-hero p { font-size: 1.1rem; color: rgba(255,255,255,0.75); max-width: 560px; }
+
+    /* SHARED */
+    section { padding: 5rem 0; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+    .section-label { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-secondary); margin-bottom: 0.75rem; }
+    .section-title { font-family: var(--font-heading); font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 700; color: var(--color-primary); line-height: 1.25; margin-bottom: 1rem; }
+    .fade-in { opacity: 0; transform: translateY(20px); }
+    .fade-in.visible { opacity: 1; transform: none; transition: opacity 0.6s ease, transform 0.6s ease; }
+
+    /* PROGRAMS INTRO */
+    .programs-intro { background: var(--color-white); }
+    .intro-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 4rem; align-items: start; }
+    .intro-text p { font-size: 1.05rem; color: var(--color-text-light); line-height: 1.8; margin-bottom: 1rem; }
+    .intro-stat-stack { display: flex; flex-direction: column; gap: 1.25rem; }
+    .stat-card { background: var(--color-bg-alt); border-radius: var(--radius-lg); padding: 1.5rem; border-left: 4px solid var(--color-secondary); }
+    .stat-card-num { font-family: var(--font-heading); font-size: 2.2rem; font-weight: 700; color: var(--color-primary); line-height: 1; }
+    .stat-card-label { font-size: 0.85rem; color: var(--color-text-light); margin-top: 0.3rem; }
+    @media (max-width: 768px) { .intro-grid { grid-template-columns: 1fr; } }
+
+    /* MAIN PROGRAMS */
+    .programs-section { background: var(--color-bg-alt); }
+
+    .program-feature {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      background: var(--color-white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 2rem;
+    }
+    .program-feature:nth-child(even) .program-feature-visual { order: 1; }
+    .program-feature:nth-child(even) .program-feature-content { order: 0; }
+    .program-feature-visual {
+      min-height: 320px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      padding: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .pf-blue { background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary)); }
+    .pf-gold { background: linear-gradient(135deg, #8B5E1A, var(--color-secondary)); }
+    .pf-teal { background: linear-gradient(135deg, #2D6E82, var(--color-accent)); }
+    .program-feature-visual::before {
+      content: '';
+      position: absolute;
+      bottom: -60px; right: -60px;
+      width: 240px; height: 240px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 50%;
+    }
+    .pf-icon { font-size: 4rem; position: relative; z-index: 1; }
+    .pf-badge {
+      background: rgba(255,255,255,0.15);
+      color: white;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.35rem 1rem;
+      border-radius: 100px;
+      position: relative;
+      z-index: 1;
+    }
+    .program-feature-content { padding: 3rem; display: flex; flex-direction: column; justify-content: center; }
+    .program-feature-content .section-label { margin-bottom: 0.5rem; }
+    .program-feature-content h3 { font-family: var(--font-heading); font-size: 1.6rem; font-weight: 700; color: var(--color-primary); margin-bottom: 1rem; line-height: 1.25; }
+    .program-feature-content p { font-size: 0.97rem; color: var(--color-text-light); line-height: 1.75; margin-bottom: 0.75rem; }
+    .program-bullets { list-style: none; margin: 1.25rem 0; }
+    .program-bullets li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-size: 0.92rem;
+      color: var(--color-text-light);
+      margin-bottom: 0.6rem;
+    }
+    .program-bullets li::before { content: '✓'; color: var(--color-secondary); font-weight: 700; flex-shrink: 0; margin-top: 0.1rem; }
+    .btn-program {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--color-primary);
+      color: white;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 0.7rem 1.5rem;
+      border-radius: var(--radius);
+      text-decoration: none;
+      width: fit-content;
+      margin-top: 0.5rem;
+      transition: background var(--transition), transform var(--transition);
+    }
+    .btn-program:hover { background: var(--color-primary-dark); transform: translateY(-2px); }
+    @media (max-width: 768px) {
+      .program-feature { grid-template-columns: 1fr; }
+      .program-feature:nth-child(even) .program-feature-visual { order: 0; }
+      .program-feature:nth-child(even) .program-feature-content { order: 1; }
+      .program-feature-visual { min-height: 220px; }
+      .program-feature-content { padding: 2rem; }
+    }
+
+    /* SMALL PROGRAMS GRID */
+    .small-programs { background: var(--color-white); }
+    .small-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .small-card {
+      background: var(--color-bg-alt);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .small-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .small-card-icon { font-size: 2.2rem; margin-bottom: 1rem; display: block; }
+    .small-card h4 { font-family: var(--font-heading); font-size: 1.05rem; font-weight: 700; color: var(--color-primary); margin-bottom: 0.5rem; }
+    .small-card p { font-size: 0.88rem; color: var(--color-text-light); line-height: 1.65; }
+    @media (max-width: 768px) { .small-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 480px) { .small-grid { grid-template-columns: 1fr; } }
+
+    /* GET INVOLVED */
+    .get-involved { background: var(--color-primary); position: relative; overflow: hidden; }
+    .get-involved::after { content: ''; position: absolute; right: -150px; top: -150px; width: 500px; height: 500px; background: rgba(200,144,42,0.08); border-radius: 50%; }
+    .gi-inner { position: relative; z-index: 1; text-align: center; max-width: 700px; margin: 0 auto; }
+    .gi-inner h2 { font-family: var(--font-heading); font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 700; color: white; margin-bottom: 1rem; }
+    .gi-inner p { font-size: 1.05rem; color: rgba(255,255,255,0.75); margin-bottom: 2.5rem; line-height: 1.75; }
+    .gi-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-white { display: inline-flex; align-items: center; gap: 0.5rem; background: white; color: var(--color-primary); font-weight: 700; font-size: 0.95rem; padding: 0.85rem 2rem; border-radius: var(--radius); text-decoration: none; transition: transform var(--transition); }
+    .btn-white:hover { transform: translateY(-2px); }
+    .btn-outline-white { display: inline-flex; align-items: center; gap: 0.5rem; background: transparent; color: white; font-weight: 600; font-size: 0.95rem; padding: 0.85rem 2rem; border-radius: var(--radius); text-decoration: none; border: 2px solid rgba(255,255,255,0.5); transition: border-color var(--transition), transform var(--transition); }
+    .btn-outline-white:hover { border-color: white; transform: translateY(-2px); }
+
+    /* FOOTER */
+    footer { background: var(--color-primary-dark); color: rgba(255,255,255,0.75); padding: 4rem 0 1.5rem; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+    .footer-logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; margin-bottom: 1rem; }
+    .footer-logo-icon { width: 44px; height: 44px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .footer-brand-name { font-family: var(--font-heading); font-size: 1rem; font-weight: 700; color: white; line-height: 1.2; }
+    .footer-tagline { font-size: 0.88rem; line-height: 1.7; margin-bottom: 1.25rem; color: rgba(255,255,255,0.6); }
+    .footer-social { display: flex; gap: 0.75rem; }
+    .social-btn { width: 36px; height: 36px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; color: white; font-size: 0.9rem; transition: background var(--transition); }
+    .social-btn:hover { background: var(--color-secondary); }
+    .footer-col h4 { font-family: var(--font-heading); font-size: 1rem; font-weight: 600; color: white; margin-bottom: 1rem; }
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: 0.5rem; }
+    .footer-links a { font-size: 0.88rem; color: rgba(255,255,255,0.6); text-decoration: none; transition: color var(--transition); }
+    .footer-links a:hover { color: var(--color-secondary-light); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .footer-bottom p { font-size: 0.8rem; color: rgba(255,255,255,0.4); }
+    @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr; gap: 2rem; } .footer-bottom { flex-direction: column; text-align: center; } }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <a href="mailto:info@gpfoundation.us">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        info@gpfoundation.us
+      </a>
+      <div class="tb-divider"></div>
+      <div class="top-bar-right">
+        <a href="https://gpfoundation.us/" target="_blank">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 1 0 20 14.5 14.5 0 0 1 0-20"/><path d="M2 12h20"/></svg>
+          gpfoundation.us
+        </a>
+        <span>Youngsville, NC</span>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <nav>
+      <a href="index.html" class="nav-brand">
+        <div class="nav-logo">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M16 4C9.373 4 4 9.373 4 16s5.373 12 12 12 12-5.373 12-12S22.627 4 16 4z" fill="rgba(255,255,255,0.15)"/><path d="M16 8l2.5 5.5H24l-4.5 3.5 1.5 5.5L16 19.5 13 22.5l1.5-5.5L10 13.5h5.5L16 8z" fill="#C8902A"/></svg>
+        </div>
+        <div class="nav-brand-text"><span class="nav-brand-name">George Pendergrass<br>Foundation</span></div>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="mission.html">Mission</a></li>
+        <li><a href="history.html">History</a></li>
+        <li><a href="projects.html" class="active">Programs</a></li>
+        <li><a href="team.html">Team</a></li>
+        <li><a href="contact.html" class="nav-cta">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <p class="page-hero-label">How We Serve</p>
+      <h1>Our Programs &amp; Initiatives</h1>
+      <p>From educational scholarships to family relief, our programs are designed to meet the real needs of our community — with compassion, care, and a commitment to lasting change.</p>
+    </div>
+  </div>
+
+  <!-- INTRO -->
+  <section class="programs-intro">
+    <div class="container">
+      <div class="intro-grid">
+        <div class="intro-text fade-in">
+          <p class="section-label">Our Approach</p>
+          <h2 class="section-title">Programs Built on Purpose</h2>
+          <p>Every program the George Pendergrass Foundation runs is rooted in a simple belief: that meaningful help changes lives. We don't believe in one-size-fits-all charity. We listen first, then act — designing initiatives that address what our community actually needs.</p>
+          <p>Our work is concentrated in Youngsville and Franklin County, North Carolina, where we can build real relationships and track real results. We partner with local schools, churches, civic organizations, and businesses to multiply the impact of every dollar and every volunteer hour.</p>
+          <p>Whether it's a student receiving a scholarship, a family getting emergency assistance, or a neighborhood coming together at a community event — every initiative we run is a direct expression of George Pendergrass's belief that generosity is the most powerful force in any community.</p>
+        </div>
+        <div class="intro-stat-stack fade-in">
+          <div class="stat-card">
+            <div class="stat-card-num">3+</div>
+            <div class="stat-card-label">Core Program Areas</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-num">NC</div>
+            <div class="stat-card-label">Local Focus — Franklin County</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-num">100%</div>
+            <div class="stat-card-label">Community-Directed Giving</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN PROGRAMS -->
+  <section class="programs-section">
+    <div class="container">
+      <div style="text-align:center; margin-bottom:3rem;">
+        <p class="section-label">Core Programs</p>
+        <h2 class="section-title">Where We Focus Our Energy</h2>
+      </div>
+
+      <div class="program-feature fade-in">
+        <div class="program-feature-visual pf-blue">
+          <span class="pf-icon">🎓</span>
+          <span class="pf-badge">Education Program</span>
+        </div>
+        <div class="program-feature-content">
+          <p class="section-label">Core Initiative</p>
+          <h3>Educational Support &amp; Scholarships</h3>
+          <p>George Pendergrass believed strongly in the power of education to transform a person's life — and through this program, we make that belief tangible. We provide scholarships, supplies, and academic support to students in Franklin County who show potential but face financial barriers.</p>
+          <ul class="program-bullets">
+            <li>Annual scholarships for graduating high school seniors</li>
+            <li>School supply drives for elementary-aged students</li>
+            <li>Partnerships with local schools and educators</li>
+            <li>Support for after-school and tutoring programs</li>
+          </ul>
+          <a href="contact.html" class="btn-program">
+            Apply or Learn More
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="program-feature fade-in">
+        <div class="program-feature-visual pf-gold">
+          <span class="pf-icon">🏠</span>
+          <span class="pf-badge">Family Assistance</span>
+        </div>
+        <div class="program-feature-content">
+          <p class="section-label">Core Initiative</p>
+          <h3>Family Assistance &amp; Relief</h3>
+          <p>Life is unpredictable. A job loss, a medical emergency, an unexpected crisis — these events can push any family to the edge. Our Family Assistance Program provides timely, compassionate support to households in our community that need a hand to regain their footing.</p>
+          <ul class="program-bullets">
+            <li>Emergency financial assistance for qualifying families</li>
+            <li>Connection to local social services and resources</li>
+            <li>Food and basic needs support during crises</li>
+            <li>Compassionate one-on-one case support</li>
+          </ul>
+          <a href="contact.html" class="btn-program">
+            Request Assistance
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="program-feature fade-in">
+        <div class="program-feature-visual pf-teal">
+          <span class="pf-icon">🌿</span>
+          <span class="pf-badge">Community Building</span>
+        </div>
+        <div class="program-feature-content">
+          <p class="section-label">Core Initiative</p>
+          <h3>Community Enrichment &amp; Engagement</h3>
+          <p>Healthy communities are built on connection — the relationships that make neighbors feel seen, heard, and valued. Our Community Enrichment program invests in events, gatherings, and partnerships that foster exactly that kind of belonging in Youngsville and Franklin County.</p>
+          <ul class="program-bullets">
+            <li>Annual community events and family gatherings</li>
+            <li>Partnerships with local churches and civic organizations</li>
+            <li>Volunteer coordination and community service days</li>
+            <li>Recognition of local service and community leadership</li>
+          </ul>
+          <a href="contact.html" class="btn-program">
+            Get Involved
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ADDITIONAL WAYS WE HELP -->
+  <section class="small-programs">
+    <div class="container">
+      <div style="text-align:center; margin-bottom:3rem;">
+        <p class="section-label">Additional Ways We Help</p>
+        <h2 class="section-title">More Ways We Serve</h2>
+      </div>
+      <div class="small-grid">
+        <div class="small-card fade-in">
+          <span class="small-card-icon">🎁</span>
+          <h4>Holiday Assistance</h4>
+          <p>Ensuring that families in need can celebrate the holidays with dignity — providing gifts, meals, and seasonal support to those who need it most.</p>
+        </div>
+        <div class="small-card fade-in">
+          <span class="small-card-icon">👴</span>
+          <h4>Senior Support</h4>
+          <p>Honoring the elders of our community with support services, visitation programs, and resources that help our seniors live with dignity and comfort.</p>
+        </div>
+        <div class="small-card fade-in">
+          <span class="small-card-icon">💼</span>
+          <h4>Workforce Readiness</h4>
+          <p>Connecting young adults with job readiness resources, mentorship opportunities, and workforce development tools to help them launch successful careers.</p>
+        </div>
+        <div class="small-card fade-in">
+          <span class="small-card-icon">⛪</span>
+          <h4>Faith Community Partnerships</h4>
+          <p>Collaborating with local churches and faith communities to reach every corner of Franklin County with compassionate, neighbor-to-neighbor support.</p>
+        </div>
+        <div class="small-card fade-in">
+          <span class="small-card-icon">📚</span>
+          <h4>Literacy &amp; Learning</h4>
+          <p>Supporting reading and literacy programs that give children a strong foundation and adults the tools to continue learning throughout their lives.</p>
+        </div>
+        <div class="small-card fade-in">
+          <span class="small-card-icon">🤲</span>
+          <h4>Volunteer Programs</h4>
+          <p>Mobilizing community members who want to give back — matching willing volunteers with meaningful opportunities to serve alongside the Foundation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GET INVOLVED -->
+  <section class="get-involved">
+    <div class="container">
+      <div class="gi-inner">
+        <h2>Want to Support Our Programs?</h2>
+        <p>Whether you're looking to donate, volunteer, partner with us, or access one of our programs — we want to hear from you. Every connection matters.</p>
+        <div class="gi-actions">
+          <a href="contact.html" class="btn-white">Contact Us Today</a>
+          <a href="mission.html" class="btn-outline-white">Learn Our Mission</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="footer-logo">
+            <div class="footer-logo-icon"><svg width="22" height="22" viewBox="0 0 32 32" fill="none"><path d="M16 8l2.5 5.5H24l-4.5 3.5 1.5 5.5L16 19.5 13 22.5l1.5-5.5L10 13.5h5.5L16 8z" fill="#C8902A"/></svg></div>
+            <span class="footer-brand-name">George Pendergrass<br>Foundation</span>
+          </a>
+          <p class="footer-tagline">Honoring a legacy of compassion by serving the communities of Youngsville and Franklin County, North Carolina.</p>
+          <div class="footer-social">
+            <a href="#" class="social-btn" aria-label="Facebook">f</a>
+            <a href="#" class="social-btn" aria-label="Twitter">𝕏</a>
+            <a href="#" class="social-btn" aria-label="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="mission.html">Mission &amp; Vision</a></li>
+            <li><a href="history.html">Our History</a></li>
+            <li><a href="projects.html">Programs</a></li>
+            <li><a href="team.html">Our Team</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul class="footer-links">
+            <li><a href="mailto:info@gpfoundation.us">info@gpfoundation.us</a></li>
+            <li><a href="https://gpfoundation.us/" target="_blank">gpfoundation.us</a></li>
+            <li>349 Holden Road</li>
+            <li>Youngsville, NC 27596</li>
+            <li style="margin-top:0.75rem; color:rgba(255,255,255,0.4); font-size:0.8rem;">EIN: 42-1670575</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 George Pendergrass Foundation. All rights reserved.</p>
+        <p>501(c)(3) Nonprofit Organization · EIN 42-1670575</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => { const open = navLinks.classList.toggle('open'); hamburger.setAttribute('aria-expanded', open); });
+    const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); }); }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

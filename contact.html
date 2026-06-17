@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | George Pendergrass Foundation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --color-primary: #1B4E6B;
+      --color-primary-dark: #123549;
+      --color-secondary: #C8902A;
+      --color-secondary-light: #E8B84B;
+      --color-accent: #4A8FA8;
+      --color-bg: #FAFAF7;
+      --color-bg-alt: #F0EBE3;
+      --color-bg-dark: #EDE7DC;
+      --color-text: #2C2C2C;
+      --color-text-light: #6B6B6B;
+      --color-top-bar: #123549;
+      --color-top-bar-text: #D4E8F1;
+      --color-white: #FFFFFF;
+      --font-heading: 'Playfair Display', Georgia, serif;
+      --font-body: 'Source Sans 3', system-ui, sans-serif;
+      --radius: 8px;
+      --radius-lg: 16px;
+      --shadow: 0 4px 20px rgba(27,78,107,0.10);
+      --shadow-hover: 0 8px 32px rgba(27,78,107,0.18);
+      --transition: 0.3s ease;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-body); background: var(--color-bg); color: var(--color-text); line-height: 1.7; font-size: 16px; }
+
+    /* TOP BAR */
+    .top-bar { background: var(--color-top-bar); color: var(--color-top-bar-text); font-size: 0.82rem; font-weight: 600; letter-spacing: 0.03em; padding: 0.45rem 0; }
+    .top-bar-inner { max-width: 1200px; margin: 0 auto; padding: 0 2rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .top-bar a { color: var(--color-top-bar-text); text-decoration: none; display: flex; align-items: center; gap: 0.4rem; transition: color var(--transition); }
+    .top-bar a:hover { color: var(--color-secondary-light); }
+    .tb-divider { width: 1px; height: 16px; background: rgba(255,255,255,0.25); }
+    .top-bar-right { display: flex; align-items: center; gap: 1rem; }
+    header { background: var(--color-white); position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 12px rgba(27,78,107,0.10); }
+    nav { max-width: 1200px; margin: 0 auto; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .nav-brand { display: flex; align-items: center; gap: 0.85rem; text-decoration: none; }
+    .nav-logo { width: 48px; height: 48px; background: var(--color-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .nav-logo svg { width: 28px; height: 28px; }
+    .nav-brand-name { font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; color: var(--color-primary); line-height: 1.2; }
+    .nav-links { display: flex; align-items: center; gap: 0.25rem; list-style: none; }
+    .nav-links a { font-size: 0.88rem; font-weight: 600; color: var(--color-text); text-decoration: none; padding: 0.4rem 0.9rem; border-radius: var(--radius); transition: background var(--transition), color var(--transition); }
+    .nav-links a:hover, .nav-links a.active { background: var(--color-bg-alt); color: var(--color-primary); }
+    .nav-links a.active { font-weight: 700; }
+    .nav-cta { background: var(--color-secondary) !important; color: var(--color-white) !important; padding: 0.45rem 1.1rem !important; }
+    .nav-cta:hover { background: var(--color-secondary-light) !important; }
+    .hamburger { display: none; background: none; border: none; cursor: pointer; padding: 0.5rem; flex-direction: column; gap: 5px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--color-primary); border-radius: 2px; }
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+      .nav-links { display: none; position: absolute; top: 72px; left: 0; right: 0; background: var(--color-white); flex-direction: column; padding: 1rem; box-shadow: 0 8px 24px rgba(0,0,0,0.1); gap: 0.2rem; }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 0.75rem 1rem; width: 100%; }
+      .top-bar-inner { justify-content: center; gap: 0.75rem; }
+    }
+
+    /* PAGE HERO */
+    .page-hero { background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%); padding: 5rem 0 4rem; position: relative; overflow: hidden; }
+    .page-hero::after { content: ''; position: absolute; right: -100px; bottom: -100px; width: 400px; height: 400px; background: rgba(200,144,42,0.1); border-radius: 50%; }
+    .page-hero-inner { max-width: 1200px; margin: 0 auto; padding: 0 2rem; position: relative; z-index: 1; }
+    .page-hero-label { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-secondary-light); margin-bottom: 0.75rem; }
+    .page-hero h1 { font-family: var(--font-heading); font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 700; color: white; line-height: 1.2; margin-bottom: 1rem; }
+    .page-hero p { font-size: 1.1rem; color: rgba(255,255,255,0.75); max-width: 560px; }
+
+    /* SHARED */
+    section { padding: 5rem 0; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+    .section-label { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-secondary); margin-bottom: 0.75rem; }
+    .section-title { font-family: var(--font-heading); font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 700; color: var(--color-primary); line-height: 1.25; margin-bottom: 1rem; }
+    .fade-in { opacity: 0; transform: translateY(20px); }
+    .fade-in.visible { opacity: 1; transform: none; transition: opacity 0.6s ease, transform 0.6s ease; }
+
+    /* CONTACT MAIN */
+    .contact-section { background: var(--color-white); }
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    /* CONTACT INFO SIDEBAR */
+    .contact-info { }
+    .contact-block { margin-bottom: 2.5rem; }
+    .contact-block-title {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--color-bg-dark);
+    }
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .contact-item-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--color-bg-alt);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.1rem;
+    }
+    .contact-item-text strong {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--color-secondary);
+      margin-bottom: 0.2rem;
+    }
+    .contact-item-text span,
+    .contact-item-text a {
+      font-size: 0.95rem;
+      color: var(--color-text);
+      text-decoration: none;
+      line-height: 1.5;
+    }
+    .contact-item-text a:hover { color: var(--color-primary); text-decoration: underline; }
+
+    /* MAP PLACEHOLDER */
+    .map-placeholder {
+      background: linear-gradient(135deg, #D4E8F1 0%, #B0D0E4 100%);
+      border-radius: var(--radius-lg);
+      height: 240px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      border: 1px solid rgba(27,78,107,0.1);
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .map-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(27,78,107,0.05) 40px, rgba(27,78,107,0.05) 41px),
+                  repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(27,78,107,0.05) 40px, rgba(27,78,107,0.05) 41px);
+    }
+    .map-pin {
+      position: relative;
+      z-index: 1;
+      width: 48px;
+      height: 48px;
+      background: var(--color-secondary);
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      box-shadow: 0 4px 12px rgba(200,144,42,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .map-pin::after {
+      content: '';
+      width: 20px;
+      height: 20px;
+      background: white;
+      border-radius: 50%;
+      transform: rotate(45deg);
+    }
+    .map-label {
+      position: relative;
+      z-index: 1;
+      background: white;
+      color: var(--color-primary);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.4rem 1rem;
+      border-radius: 100px;
+      box-shadow: var(--shadow);
+    }
+    .map-sublabel {
+      position: relative;
+      z-index: 1;
+      font-size: 0.8rem;
+      color: var(--color-text-light);
+    }
+
+    /* EIN BADGE */
+    .ein-badge {
+      background: var(--color-bg-alt);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .ein-badge-icon { font-size: 1.4rem; }
+    .ein-badge-text small { display: block; font-size: 0.75rem; color: var(--color-text-muted); margin-bottom: 0.1rem; letter-spacing: 0.05em; text-transform: uppercase; }
+    .ein-badge-text strong { font-size: 0.95rem; color: var(--color-primary); }
+
+    /* CONTACT FORM */
+    .contact-form-wrap {
+      background: var(--color-bg-alt);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+    }
+    .form-title {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 0.5rem;
+    }
+    .form-subtitle {
+      font-size: 0.95rem;
+      color: var(--color-text-light);
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { margin-bottom: 1.25rem; }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.02em;
+    }
+    .form-group label .required { color: var(--color-secondary); margin-left: 0.2rem; }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: var(--color-white);
+      border: 1.5px solid rgba(27,78,107,0.15);
+      border-radius: var(--radius);
+      padding: 0.75rem 1rem;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--color-text);
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(27,78,107,0.1);
+    }
+    .form-group textarea { resize: vertical; min-height: 130px; }
+    .form-group select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%231B4E6B' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; padding-right: 2.5rem; cursor: pointer; }
+    .form-checkbox {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .form-checkbox input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 0.15rem;
+      flex-shrink: 0;
+      accent-color: var(--color-primary);
+    }
+    .form-checkbox label { font-size: 0.88rem; color: var(--color-text-light); line-height: 1.5; cursor: pointer; }
+    .btn-submit {
+      width: 100%;
+      background: var(--color-secondary);
+      color: white;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 0.9rem 2rem;
+      border-radius: var(--radius);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+      box-shadow: 0 4px 16px rgba(200,144,42,0.3);
+      letter-spacing: 0.02em;
+    }
+    .btn-submit:hover { background: var(--color-secondary-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(200,144,42,0.4); }
+    @media (max-width: 768px) {
+      .contact-layout { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    /* WAYS TO REACH US */
+    .reach-section { background: var(--color-bg-alt); }
+    .reach-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .reach-card {
+      background: var(--color-white);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: transform var(--transition);
+    }
+    .reach-card:hover { transform: translateY(-4px); }
+    .reach-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+    .reach-card h3 { font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; color: var(--color-primary); margin-bottom: 0.5rem; }
+    .reach-card p { font-size: 0.9rem; color: var(--color-text-light); line-height: 1.6; margin-bottom: 1rem; }
+    .reach-card a { color: var(--color-secondary); text-decoration: none; font-weight: 700; font-size: 0.92rem; }
+    .reach-card a:hover { text-decoration: underline; }
+    @media (max-width: 768px) { .reach-grid { grid-template-columns: 1fr; } }
+
+    /* FOOTER */
+    footer { background: var(--color-primary-dark); color: rgba(255,255,255,0.75); padding: 4rem 0 1.5rem; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+    .footer-logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; margin-bottom: 1rem; }
+    .footer-logo-icon { width: 44px; height: 44px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .footer-brand-name { font-family: var(--font-heading); font-size: 1rem; font-weight: 700; color: white; line-height: 1.2; }
+    .footer-tagline { font-size: 0.88rem; line-height: 1.7; margin-bottom: 1.25rem; color: rgba(255,255,255,0.6); }
+    .footer-social { display: flex; gap: 0.75rem; }
+    .social-btn { width: 36px; height: 36px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; color: white; font-size: 0.9rem; transition: background var(--transition); }
+    .social-btn:hover { background: var(--color-secondary); }
+    .footer-col h4 { font-family: var(--font-heading); font-size: 1rem; font-weight: 600; color: white; margin-bottom: 1rem; }
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: 0.5rem; }
+    .footer-links a { font-size: 0.88rem; color: rgba(255,255,255,0.6); text-decoration: none; transition: color var(--transition); }
+    .footer-links a:hover { color: var(--color-secondary-light); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .footer-bottom p { font-size: 0.8rem; color: rgba(255,255,255,0.4); }
+    @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr; gap: 2rem; } .footer-bottom { flex-direction: column; text-align: center; } }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <a href="mailto:info@gpfoundation.us">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        info@gpfoundation.us
+      </a>
+      <div class="tb-divider"></div>
+      <div class="top-bar-right">
+        <a href="https://gpfoundation.us/" target="_blank">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 1 0 20 14.5 14.5 0 0 1 0-20"/><path d="M2 12h20"/></svg>
+          gpfoundation.us
+        </a>
+        <span>Youngsville, NC</span>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <nav>
+      <a href="index.html" class="nav-brand">
+        <div class="nav-logo">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M16 4C9.373 4 4 9.373 4 16s5.373 12 12 12 12-5.373 12-12S22.627 4 16 4z" fill="rgba(255,255,255,0.15)"/><path d="M16 8l2.5 5.5H24l-4.5 3.5 1.5 5.5L16 19.5 13 22.5l1.5-5.5L10 13.5h5.5L16 8z" fill="#C8902A"/></svg>
+        </div>
+        <div class="nav-brand-text"><span class="nav-brand-name">George Pendergrass<br>Foundation</span></div>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="mission.html">Mission</a></li>
+        <li><a href="history.html">History</a></li>
+        <li><a href="projects.html">Programs</a></li>
+        <li><a href="team.html">Team</a></li>
+        <li><a href="contact.html" class="active nav-cta">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <p class="page-hero-label">We'd Love to Hear From You</p>
+      <h1>Contact Us</h1>
+      <p>Whether you want to donate, volunteer, apply for assistance, or simply learn more — our door is always open. Reach out today.</p>
+    </div>
+  </div>
+
+  <!-- MAIN CONTACT -->
+  <section class="contact-section">
+    <div class="container">
+      <div class="contact-layout">
+
+        <!-- SIDEBAR -->
+        <div class="contact-info fade-in">
+
+          <div class="contact-block">
+            <h3 class="contact-block-title">Our Location</h3>
+            <div class="map-placeholder">
+              <div class="map-pin"></div>
+              <span class="map-label">George Pendergrass Foundation</span>
+              <span class="map-sublabel">Youngsville, NC 27596</span>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">📍</div>
+              <div class="contact-item-text">
+                <strong>Mailing Address</strong>
+                <span>349 Holden Road<br>Youngsville, NC 27596<br>United States</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-block">
+            <h3 class="contact-block-title">Get In Touch</h3>
+            <div class="contact-item">
+              <div class="contact-item-icon">✉️</div>
+              <div class="contact-item-text">
+                <strong>Email</strong>
+                <a href="mailto:info@gpfoundation.us">info@gpfoundation.us</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">🌐</div>
+              <div class="contact-item-text">
+                <strong>Website</strong>
+                <a href="https://gpfoundation.us/" target="_blank">gpfoundation.us</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">👤</div>
+              <div class="contact-item-text">
+                <strong>Principal Officer</strong>
+                <span>Thomas Pendergrass</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-block">
+            <h3 class="contact-block-title">Organization Info</h3>
+            <div class="ein-badge">
+              <span class="ein-badge-icon">📋</span>
+              <div class="ein-badge-text">
+                <small>Federal EIN</small>
+                <strong>42-1670575</strong>
+              </div>
+            </div>
+            <p style="margin-top:1rem; font-size:0.85rem; color:var(--color-text-light); line-height:1.65;">
+              The George Pendergrass Foundation is a registered 501(c)(3) nonprofit organization. Donations may be tax-deductible to the extent permitted by law.
+            </p>
+          </div>
+
+        </div>
+
+        <!-- FORM -->
+        <div class="contact-form-wrap fade-in">
+          <h2 class="form-title">Send Us a Message</h2>
+          <p class="form-subtitle">Fill out the form below and a member of our team will be in touch with you as soon as possible. We typically respond within 2 business days.</p>
+
+          <form action="#" method="POST" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="first-name">First Name <span class="required">*</span></label>
+                <input type="text" id="first-name" name="first_name" placeholder="Jane" required />
+              </div>
+              <div class="form-group">
+                <label for="last-name">Last Name <span class="required">*</span></label>
+                <input type="text" id="last-name" name="last_name" placeholder="Smith" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address <span class="required">*</span></label>
+              <input type="email" id="email" name="email" placeholder="jane@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" placeholder="(919) 555-0100" />
+            </div>
+            <div class="form-group">
+              <label for="subject">How Can We Help? <span class="required">*</span></label>
+              <select id="subject" name="subject" required>
+                <option value="" disabled selected>Select a topic…</option>
+                <option value="general">General Inquiry</option>
+                <option value="volunteer">Volunteer Opportunities</option>
+                <option value="donate">Donation / Support</option>
+                <option value="scholarship">Scholarship Application</option>
+                <option value="assistance">Request Assistance</option>
+                <option value="partnership">Partnership Inquiry</option>
+                <option value="media">Media / Press</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">Your Message <span class="required">*</span></label>
+              <textarea id="message" name="message" placeholder="Tell us how we can help you, or share what's on your mind…" required></textarea>
+            </div>
+            <div class="form-checkbox">
+              <input type="checkbox" id="newsletter" name="newsletter" value="yes" />
+              <label for="newsletter">I'd like to stay informed about the George Pendergrass Foundation's news, events, and programs.</label>
+            </div>
+            <button type="submit" class="btn-submit">
+              Send Message
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OTHER WAYS TO REACH US -->
+  <section class="reach-section">
+    <div class="container">
+      <div style="text-align:center; margin-bottom:3rem;">
+        <p class="section-label">More Ways to Connect</p>
+        <h2 class="section-title">We're Here For You</h2>
+      </div>
+      <div class="reach-grid">
+        <div class="reach-card fade-in">
+          <span class="reach-icon">🎓</span>
+          <h3>Scholarship Inquiries</h3>
+          <p>Interested in our educational support programs or applying for a scholarship? Reach out and we'll walk you through the process.</p>
+          <a href="mailto:info@gpfoundation.us">info@gpfoundation.us</a>
+        </div>
+        <div class="reach-card fade-in">
+          <span class="reach-icon">🏠</span>
+          <h3>Request Family Assistance</h3>
+          <p>If you or someone you know needs help, please reach out. All inquiries are handled with complete confidentiality and compassion.</p>
+          <a href="mailto:info@gpfoundation.us">info@gpfoundation.us</a>
+        </div>
+        <div class="reach-card fade-in">
+          <span class="reach-icon">🤝</span>
+          <h3>Partner or Donate</h3>
+          <p>Want to support our mission through a donation or partnership? We'd love to hear from organizations and individuals who want to give back.</p>
+          <a href="mailto:info@gpfoundation.us">info@gpfoundation.us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="footer-logo">
+            <div class="footer-logo-icon"><svg width="22" height="22" viewBox="0 0 32 32" fill="none"><path d="M16 8l2.5 5.5H24l-4.5 3.5 1.5 5.5L16 19.5 13 22.5l1.5-5.5L10 13.5h5.5L16 8z" fill="#C8902A"/></svg></div>
+            <span class="footer-brand-name">George Pendergrass<br>Foundation</span>
+          </a>
+          <p class="footer-tagline">Honoring a legacy of compassion by serving the communities of Youngsville and Franklin County, North Carolina.</p>
+          <div class="footer-social">
+            <a href="#" class="social-btn" aria-label="Facebook">f</a>
+            <a href="#" class="social-btn" aria-label="Twitter">𝕏</a>
+            <a href="#" class="social-btn" aria-label="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="mission.html">Mission &amp; Vision</a></li>
+            <li><a href="history.html">Our History</a></li>
+            <li><a href="projects.html">Programs</a></li>
+            <li><a href="team.html">Our Team</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul class="footer-links">
+            <li><a href="mailto:info@gpfoundation.us">info@gpfoundation.us</a></li>
+            <li><a href="https://gpfoundation.us/" target="_blank">gpfoundation.us</a></li>
+            <li>349 Holden Road</li>
+            <li>Youngsville, NC 27596</li>
+            <li style="margin-top:0.75rem; color:rgba(255,255,255,0.4); font-size:0.8rem;">EIN: 42-1670575</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 George Pendergrass Foundation. All rights reserved.</p>
+        <p>501(c)(3) Nonprofit Organization · EIN 42-1670575</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => { const open = navLinks.classList.toggle('open'); hamburger.setAttribute('aria-expanded', open); });
+    const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); }); }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

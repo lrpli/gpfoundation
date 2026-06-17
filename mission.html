@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mission & Vision | George Pendergrass Foundation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --color-primary: #1B4E6B;
+      --color-primary-dark: #123549;
+      --color-secondary: #C8902A;
+      --color-secondary-light: #E8B84B;
+      --color-accent: #4A8FA8;
+      --color-bg: #FAFAF7;
+      --color-bg-alt: #F0EBE3;
+      --color-bg-dark: #EDE7DC;
+      --color-text: #2C2C2C;
+      --color-text-light: #6B6B6B;
+      --color-text-muted: #9A9A9A;
+      --color-top-bar: #123549;
+      --color-top-bar-text: #D4E8F1;
+      --color-white: #FFFFFF;
+      --font-heading: 'Playfair Display', Georgia, serif;
+      --font-body: 'Source Sans 3', system-ui, sans-serif;
+      --radius: 8px;
+      --radius-lg: 16px;
+      --shadow: 0 4px 20px rgba(27,78,107,0.10);
+      --shadow-hover: 0 8px 32px rgba(27,78,107,0.18);
+      --transition: 0.3s ease;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    /* TOP BAR */
+    .top-bar { background: var(--color-top-bar); color: var(--color-top-bar-text); font-size: 0.82rem; font-weight: 600; letter-spacing: 0.03em; padding: 0.45rem 0; }
+    .top-bar-inner { max-width: 1200px; margin: 0 auto; padding: 0 2rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .top-bar a { color: var(--color-top-bar-text); text-decoration: none; display: flex; align-items: center; gap: 0.4rem; transition: color var(--transition); }
+    .top-bar a:hover { color: var(--color-secondary-light); }
+    .tb-divider { width: 1px; height: 16px; background: rgba(255,255,255,0.25); }
+    .top-bar-right { display: flex; align-items: center; gap: 1rem; }
+
+    /* NAV */
+    header { background: var(--color-white); position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 12px rgba(27,78,107,0.10); }
+    nav { max-width: 1200px; margin: 0 auto; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .nav-brand { display: flex; align-items: center; gap: 0.85rem; text-decoration: none; }
+    .nav-logo { width: 48px; height: 48px; background: var(--color-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .nav-logo svg { width: 28px; height: 28px; }
+    .nav-brand-text { display: flex; flex-direction: column; }
+    .nav-brand-name { font-family: var(--font-heading); font-size: 1.1rem; font-weight: 700; color: var(--color-primary); line-height: 1.2; }
+    .nav-links { display: flex; align-items: center; gap: 0.25rem; list-style: none; }
+    .nav-links a { font-size: 0.88rem; font-weight: 600; color: var(--color-text); text-decoration: none; padding: 0.4rem 0.9rem; border-radius: var(--radius); letter-spacing: 0.02em; transition: background var(--transition), color var(--transition); }
+    .nav-links a:hover, .nav-links a.active { background: var(--color-bg-alt); color: var(--color-primary); }
+    .nav-links a.active { font-weight: 700; }
+    .nav-cta { background: var(--color-secondary) !important; color: var(--color-white) !important; padding: 0.45rem 1.1rem !important; }
+    .nav-cta:hover { background: var(--color-secondary-light) !important; }
+    .hamburger { display: none; background: none; border: none; cursor: pointer; padding: 0.5rem; flex-direction: column; gap: 5px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--color-primary); border-radius: 2px; }
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+      .nav-links { display: none; position: absolute; top: 72px; left: 0; right: 0; background: var(--color-white); flex-direction: column; padding: 1rem; box-shadow: 0 8px 24px rgba(0,0,0,0.1); gap: 0.2rem; }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 0.75rem 1rem; width: 100%; }
+      .top-bar-inner { justify-content: center; gap: 0.75rem; }
+    }
+
+    /* PAGE HERO */
+    .page-hero {
+      background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);
+      padding: 5rem 0 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-hero::after {
+      content: '';
+      position: absolute;
+      right: -100px; bottom: -100px;
+      width: 400px; height: 400px;
+      background: rgba(200,144,42,0.1);
+      border-radius: 50%;
+    }
+    .page-hero-inner { max-width: 1200px; margin: 0 auto; padding: 0 2rem; position: relative; z-index: 1; }
+    .page-hero-label { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-secondary-light); margin-bottom: 0.75rem; }
+    .page-hero h1 { font-family: var(--font-heading); font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 700; color: white; line-height: 1.2; margin-bottom: 1rem; }
+    .page-hero p { font-size: 1.1rem; color: rgba(255,255,255,0.75); max-width: 560px; }
+
+    /* SHARED */
+    section { padding: 5rem 0; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+    .section-label { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-secondary); margin-bottom: 0.75rem; }
+    .section-title { font-family: var(--font-heading); font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 700; color: var(--color-primary); line-height: 1.25; margin-bottom: 1rem; }
+    .section-desc { font-size: 1.05rem; color: var(--color-text-light); max-width: 620px; line-height: 1.75; }
+    .fade-in { opacity: 0; transform: translateY(20px); }
+    .fade-in.visible { opacity: 1; transform: none; transition: opacity 0.6s ease, transform 0.6s ease; }
+
+    /* MISSION STATEMENT */
+    .mission-statement-section {
+      background: var(--color-white);
+      padding: 5rem 0;
+    }
+    .mission-statement-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+      padding: 0 2rem;
+    }
+    .mission-quote {
+      font-family: var(--font-heading);
+      font-size: clamp(1.4rem, 3.5vw, 2rem);
+      font-style: italic;
+      color: var(--color-primary);
+      line-height: 1.55;
+      padding: 3rem;
+      background: var(--color-bg-alt);
+      border-radius: var(--radius-lg);
+      border-left: 5px solid var(--color-secondary);
+      text-align: left;
+      position: relative;
+      margin-bottom: 2.5rem;
+    }
+    .mission-quote::before {
+      content: '"';
+      font-family: var(--font-heading);
+      font-size: 8rem;
+      color: var(--color-secondary);
+      opacity: 0.2;
+      position: absolute;
+      top: -1.5rem;
+      left: 1.5rem;
+      line-height: 1;
+    }
+
+    /* VISION */
+    .vision-section { background: var(--color-bg-alt); }
+    .vision-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .vision-text p { font-size: 1.05rem; color: var(--color-text-light); line-height: 1.8; margin-bottom: 1rem; }
+    .vision-visual {
+      background: var(--color-primary);
+      border-radius: var(--radius-lg);
+      padding: 3rem;
+      color: white;
+    }
+    .vision-visual h3 {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      color: var(--color-secondary-light);
+    }
+    .vision-point {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .vision-point-icon {
+      width: 36px;
+      height: 36px;
+      background: rgba(200,144,42,0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1rem;
+    }
+    .vision-point-text strong {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: white;
+      margin-bottom: 0.2rem;
+    }
+    .vision-point-text span {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.5;
+    }
+    @media (max-width: 768px) { .vision-grid { grid-template-columns: 1fr; } }
+
+    /* CORE VALUES */
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .value-card {
+      background: var(--color-white);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem 2rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .value-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
+    .value-icon {
+      font-size: 2.8rem;
+      margin-bottom: 1.25rem;
+      display: block;
+    }
+    .value-card h3 {
+      font-family: var(--font-heading);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 0.6rem;
+    }
+    .value-card p { font-size: 0.92rem; color: var(--color-text-light); line-height: 1.65; }
+    @media (max-width: 1024px) { .values-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) { .values-grid { grid-template-columns: 1fr; } }
+
+    /* COMMITMENT */
+    .commitment-section { background: var(--color-bg-dark); }
+    .commitment-layout {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .commitment-sidebar {
+      background: var(--color-secondary);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      text-align: center;
+      position: sticky;
+      top: 100px;
+    }
+    .commitment-sidebar .big-icon { font-size: 3.5rem; margin-bottom: 1rem; }
+    .commitment-sidebar h3 {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 0.75rem;
+    }
+    .commitment-sidebar p { font-size: 0.9rem; color: rgba(255,255,255,0.85); line-height: 1.65; margin-bottom: 1.5rem; }
+    .commitment-sidebar a {
+      display: inline-block;
+      background: white;
+      color: var(--color-secondary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.6rem 1.5rem;
+      border-radius: var(--radius);
+      text-decoration: none;
+      transition: background var(--transition);
+    }
+    .commitment-sidebar a:hover { background: var(--color-bg-alt); }
+    .commitment-items { }
+    .commitment-item {
+      display: flex;
+      gap: 1.5rem;
+      padding: 1.75rem 0;
+      border-bottom: 1px solid rgba(27,78,107,0.1);
+    }
+    .commitment-item:last-child { border-bottom: none; }
+    .commitment-num {
+      font-family: var(--font-heading);
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: rgba(27,78,107,0.15);
+      line-height: 1;
+      min-width: 60px;
+    }
+    .commitment-content h4 {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 0.4rem;
+    }
+    .commitment-content p { font-size: 0.95rem; color: var(--color-text-light); line-height: 1.7; }
+    @media (max-width: 768px) {
+      .commitment-layout { grid-template-columns: 1fr; }
+      .commitment-sidebar { position: static; }
+    }
+
+    /* FOOTER */
+    footer { background: var(--color-primary-dark); color: rgba(255,255,255,0.75); padding: 4rem 0 1.5rem; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+    .footer-logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; margin-bottom: 1rem; }
+    .footer-logo-icon { width: 44px; height: 44px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .footer-brand-name { font-family: var(--font-heading); font-size: 1rem; font-weight: 700; color: white; line-height: 1.2; }
+    .footer-tagline { font-size: 0.88rem; line-height: 1.7; margin-bottom: 1.25rem; color: rgba(255,255,255,0.6); }
+    .footer-social { display: flex; gap: 0.75rem; }
+    .social-btn { width: 36px; height: 36px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; color: white; font-size: 0.9rem; transition: background var(--transition); }
+    .social-btn:hover { background: var(--color-secondary); }
+    .footer-col h4 { font-family: var(--font-heading); font-size: 1rem; font-weight: 600; color: white; margin-bottom: 1rem; }
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: 0.5rem; }
+    .footer-links a { font-size: 0.88rem; color: rgba(255,255,255,0.6); text-decoration: none; transition: color var(--transition); }
+    .footer-links a:hover { color: var(--color-secondary-light); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .footer-bottom p { font-size: 0.8rem; color: rgba(255,255,255,0.4); }
+    @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr; gap: 2rem; } .footer-bottom { flex-direction: column; text-align: center; } }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <a href="mailto:info@gpfoundation.us">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        info@gpfoundation.us
+      </a>
+      <div class="tb-divider"></div>
+      <div class="top-bar-right">
+        <a href="https://gpfoundation.us/" target="_blank">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 1 0 20 14.5 14.5 0 0 1 0-20"/><path d="M2 12h20"/></svg>
+          gpfoundation.us
+        </a>
+        <span>Youngsville, NC</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <nav>
+      <a href="index.html" class="nav-brand">
+        <div class="nav-logo">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 4C9.373 4 4 9.373 4 16s5.373 12 12 12 12-5.373 12-12S22.627 4 16 4z" fill="rgba(255,255,255,0.15)"/>
+            <path d="M16 8l2.5 5.5H24l-4.5 3.5 1.5 5.5L16 19.5 13 22.5l1.5-5.5L10 13.5h5.5L16 8z" fill="#C8902A"/>
+          </svg>
+        </div>
+        <div class="nav-brand-text">
+          <span class="nav-brand-name">George Pendergrass<br>Foundation</span>
+        </div>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="mission.html" class="active">Mission</a></li>
+        <li><a href="history.html">History</a></li>
+        <li><a href="projects.html">Programs</a></li>
+        <li><a href="team.html">Team</a></li>
+        <li><a href="contact.html" class="nav-cta">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <p class="page-hero-label">What We Stand For</p>
+      <h1>Mission &amp; Vision</h1>
+      <p>Our purpose is clear, our values are deep, and our commitment to the community of Youngsville and Franklin County is unwavering.</p>
+    </div>
+  </div>
+
+  <!-- MISSION STATEMENT -->
+  <section class="mission-statement-section">
+    <div class="mission-statement-inner">
+      <p class="section-label" style="text-align:center;">Our Mission</p>
+      <h2 class="section-title" style="text-align:center; margin-bottom:2rem;">Why We Exist</h2>
+      <div class="mission-quote fade-in">
+        The George Pendergrass Foundation exists to honor the memory of George Pendergrass by carrying forward his lifelong commitment to family, faith, and community — investing in people and programs that strengthen the fabric of Youngsville and the greater Franklin County region of North Carolina.
+      </div>
+      <p style="color:var(--color-text-light); font-size:1.05rem; line-height:1.8; text-align:center;">
+        We believe that every person deserves dignity, opportunity, and support. Through charitable giving, community partnerships, and dedicated service, we work to turn that belief into action — one life, one family, one community at a time.
+      </p>
+    </div>
+  </section>
+
+  <!-- VISION -->
+  <section class="vision-section">
+    <div class="container">
+      <div class="vision-grid">
+        <div class="vision-text">
+          <p class="section-label">Our Vision</p>
+          <h2 class="section-title">A Community Where Everyone Belongs</h2>
+          <p>We envision a Franklin County where no family is left behind — where neighbors help neighbors, where young people have access to the resources they need to succeed, and where the generosity of one generation plants seeds of hope for the next.</p>
+          <p>The George Pendergrass Foundation strives to be a steady and trusted presence in this community, reflecting the character of the man who inspired it: humble, generous, and fiercely committed to the people he loved.</p>
+        </div>
+        <div class="vision-visual fade-in">
+          <h3>Our Vision in Action</h3>
+          <div class="vision-point">
+            <div class="vision-point-icon">🎓</div>
+            <div class="vision-point-text">
+              <strong>Education Without Barriers</strong>
+              <span>Every student in our community has access to learning opportunities regardless of financial circumstance.</span>
+            </div>
+          </div>
+          <div class="vision-point">
+            <div class="vision-point-icon">🏠</div>
+            <div class="vision-point-text">
+              <strong>Families That Thrive</strong>
+              <span>Families facing hardship receive timely, compassionate support that helps them regain stability and hope.</span>
+            </div>
+          </div>
+          <div class="vision-point">
+            <div class="vision-point-icon">🌿</div>
+            <div class="vision-point-text">
+              <strong>A Community That Grows Together</strong>
+              <span>Youngsville and Franklin County residents are united by a shared commitment to their neighbors and their future.</span>
+            </div>
+          </div>
+          <div class="vision-point">
+            <div class="vision-point-icon">✨</div>
+            <div class="vision-point-text">
+              <strong>A Legacy That Endures</strong>
+              <span>George's values of faith, integrity, and generosity live on through every act of service we undertake.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CORE VALUES -->
+  <section>
+    <div class="container">
+      <div class="section-header" style="text-align:center; margin-bottom:3rem;">
+        <p class="section-label">What Guides Us</p>
+        <h2 class="section-title">Our Core Values</h2>
+        <p class="section-desc" style="margin:0 auto; text-align:center;">These principles reflect the character of George Pendergrass and guide every decision we make as an organization.</p>
+      </div>
+      <div class="values-grid">
+        <div class="value-card fade-in">
+          <span class="value-icon">❤️</span>
+          <h3>Compassion</h3>
+          <p>We lead with empathy and act with kindness, recognizing the humanity and dignity in every person we serve.</p>
+        </div>
+        <div class="value-card fade-in">
+          <span class="value-icon">🤝</span>
+          <h3>Service</h3>
+          <p>We show up — not just with words, but with our time, resources, and presence in the communities that need us most.</p>
+        </div>
+        <div class="value-card fade-in">
+          <span class="value-icon">🌱</span>
+          <h3>Growth</h3>
+          <p>We invest in potential — in young people, in families, and in the long-term health of our community.</p>
+        </div>
+        <div class="value-card fade-in">
+          <span class="value-icon">✨</span>
+          <h3>Integrity</h3>
+          <p>We operate with transparency and accountability, stewarding our resources with the same care that George brought to everything he did.</p>
+        </div>
+        <div class="value-card fade-in">
+          <span class="value-icon">🙏</span>
+          <h3>Faith</h3>
+          <p>Grounded in a deep sense of purpose, we believe that meaningful service is one of the highest callings we can answer.</p>
+        </div>
+        <div class="value-card fade-in">
+          <span class="value-icon">🏘️</span>
+          <h3>Community</h3>
+          <p>We believe that our individual well-being is inseparable from the well-being of those around us. We rise together.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMITMENT -->
+  <section class="commitment-section">
+    <div class="container">
+      <div class="commitment-layout">
+        <div class="commitment-sidebar">
+          <div class="big-icon">🌟</div>
+          <h3>Ready to Partner With Us?</h3>
+          <p>Whether you're an individual donor, a local business, or a community organization, there's a place for you in our work.</p>
+          <a href="contact.html">Get In Touch</a>
+        </div>
+        <div class="commitment-items">
+          <p class="section-label">Our Commitments</p>
+          <h2 class="section-title" style="margin-bottom:2rem;">How We Stay True<br>to Our Mission</h2>
+          <div class="commitment-item fade-in">
+            <span class="commitment-num">01</span>
+            <div class="commitment-content">
+              <h4>Transparent Stewardship</h4>
+              <p>Every dollar donated to the George Pendergrass Foundation is managed with meticulous care. We are committed to responsible stewardship and make our financials available to anyone who asks.</p>
+            </div>
+          </div>
+          <div class="commitment-item fade-in">
+            <span class="commitment-num">02</span>
+            <div class="commitment-content">
+              <h4>Local Focus</h4>
+              <p>Our resources stay local. We prioritize programs and partnerships that directly impact families and individuals in Youngsville, NC and surrounding Franklin County communities.</p>
+            </div>
+          </div>
+          <div class="commitment-item fade-in">
+            <span class="commitment-num">03</span>
+            <div class="commitment-content">
+              <h4>Relationship-Driven</h4>
+              <p>We don't just write checks — we build relationships. We take the time to understand the needs of our community and work alongside partners to address them in meaningful ways.</p>
+            </div>
+          </div>
+          <div class="commitment-item fade-in">
+            <span class="commitment-num">04</span>
+            <div class="commitment-content">
+              <h4>Honoring George's Legacy</h4>
+              <p>Everything we do asks one question: would George be proud? His values of hard work, humility, and love for others remain the north star that guides every initiative we launch.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="footer-logo">
+            <div class="footer-logo-icon">
+              <svg width="22" height="22" viewBox="0 0 32 32" fill="none"><path d="M16 8l2.5 5.5H24l-4.5 3.5 1.5 5.5L16 19.5 13 22.5l1.5-5.5L10 13.5h5.5L16 8z" fill="#C8902A"/></svg>
+            </div>
+            <span class="footer-brand-name">George Pendergrass<br>Foundation</span>
+          </a>
+          <p class="footer-tagline">Honoring a legacy of compassion by serving the communities of Youngsville and Franklin County, North Carolina.</p>
+          <div class="footer-social">
+            <a href="#" class="social-btn" aria-label="Facebook">f</a>
+            <a href="#" class="social-btn" aria-label="Twitter">𝕏</a>
+            <a href="#" class="social-btn" aria-label="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="mission.html">Mission &amp; Vision</a></li>
+            <li><a href="history.html">Our History</a></li>
+            <li><a href="projects.html">Programs</a></li>
+            <li><a href="team.html">Our Team</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul class="footer-links">
+            <li><a href="mailto:info@gpfoundation.us">info@gpfoundation.us</a></li>
+            <li><a href="https://gpfoundation.us/" target="_blank">gpfoundation.us</a></li>
+            <li>349 Holden Road</li>
+            <li>Youngsville, NC 27596</li>
+            <li style="margin-top:0.75rem; color:rgba(255,255,255,0.4); font-size:0.8rem;">EIN: 42-1670575</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 George Pendergrass Foundation. All rights reserved.</p>
+        <p>501(c)(3) Nonprofit Organization · EIN 42-1670575</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      hamburger.setAttribute('aria-expanded', open);
+    });
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
